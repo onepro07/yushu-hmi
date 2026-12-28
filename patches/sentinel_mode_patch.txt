@@ -1,0 +1,49 @@
+# === 哨兵模式补丁(打到 /root/rdk_car_hmi.py) ===
+
+# 1) HTML — 在 pageRadar 后插 pageSentinel
+<div class="page" id="pageSentinel"><div class="func-header">
+  <span class="back-btn" onclick="gb()">‹</span>
+  <span class="func-title">🛡 哨兵模式</span>
+  <span class="func-status" id="sentinelSt">监控中</span>
+</div><div class="func-body" style="position:relative">
+  
+  <div id="sentinelWarnBar" class="warning-banner show" style="display:none;top:0">⚠ 检测到人员</div>
+  <div id="sentinelOverlay" style="position:absolute;inset:0;pointer-events:none;border:6px solid #ff5254;opacity:0;transition:opacity .3s"></div>
+  <div style="position:absolute;bottom:14px;left:14px;background:rgba(0,0,0,.65);color:#fff;padding:10px 14px;border-radius:10px;font-size:13px">
+    检测人数 <b id="sentinelCount">0</b> · 状态 <b id="sentinelState">监控中</b>
+  </div>
+</div></div>
+
+# 2) JS — 轮询 /api/detections,人员出现 → 红框 + 蜂鸣(用现成 Buzzer)
+var sentinelLastAlarm=0, sentinelCooldown=2000;
+function updateSentinel(){
+  fetch('/api/detections').then(r=>r.json()).then(d=>{
+    var cnt=(d.objects||[]).filter(o=>o.cls==='\u4eba' && o.score>0.3).length;
+    var now=Date.now();
+    var bar=document.getElementById('sentinelWarnBar');
+    var ov=document.getElementById('sentinelOverlay');
+    var st=document.getElementById('sentinelState');
+    document.getElementById('sentinelCount').textContent=cnt;
+    if(cnt>0){
+      bar.style.display='block';
+      ov.style.opacity='1';
+      st.textContent='⚠ 检测到 '+cnt+' 人';
+      st.style.color='#ff5252';
+      sentinelLastAlarm=now;
+      if(window.vr_buzzer){vr_buzzer.on();}  // 直接驱动我之前加的蜂鸣器
+    } else if(now - sentinelLastAlarm > sentinelCooldown){
+      bar.style.display='none';
+      ov.style.opacity='0';
+      st.textContent='监控中';
+      st.style.color='';
+      if(window.vr_buzzer){vr_buzzer.off();}
+    }
+  }).catch(()=>{});
+}
+setInterval(updateSentinel, 500);
+
+# 3) 菜单加按钮 (在"模拟数据"右边)
+<div class="m-btn hl ripple-container" onclick="nav('sentinel')">
+  <span class="mi">🛡</span>
+  <div class="mi-cont"><span class="ml">哨兵模式</span><span class="mb">人员侦测</span></div>
+</div>
