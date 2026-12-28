@@ -78,6 +78,10 @@ Type-C 5V/5A ──▶ RDK X5
 | ![car-16](assets/hardware/car-16.jpg) | ![car-17](assets/hardware/car-17.jpg) | ![car-07](assets/hardware/car-07-stickers.jpg) |
 | **布线特写** | **支架与固定** | **装配完成** |
 | ![car-01](assets/hardware/car-01-wiring.jpg) | ![car-02](assets/hardware/car-02-mount.jpg) | ![car-15](assets/hardware/car-15.jpg) |
+| **蜂鸣器与元件特写** | **车机主界面（板载屏幕）** | **整车俯视** |
+| ![car-04](assets/hardware/car-04-buzzer.jpg) | ![car-05](assets/hardware/car-05-screen.jpg) | ![car-18](assets/hardware/car-18-top.jpg) |
+| **主板与接线特写** | | |
+| ![car-21](assets/hardware/car-21-closeup.jpg) | | |
 
 ## 7. 接线自检
 

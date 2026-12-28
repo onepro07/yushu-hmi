@@ -184,9 +184,14 @@ yushu-hmi/
 │  ├─ hardware.md               # 硬件清单、引脚、电路与实物
 │  ├─ version-history.md        # 文档与代码版本演进
 │  ├─ adas-glossary.md          # ADAS 术语对照（参考图）
+│  ├─ source/                   # 原始归档：报告 / 答辩 PPT / 历代文档 / 哨兵补丁原文
 │  └─ assets/                   # 界面截图 / 实物图 / 原理图 / ADAS 参考图
+├─ release/
+│  └─ rdk-car-hmi-final-clean.zip   # 最终版单文件源码原始打包
 └─ .gitignore
 ```
+
+> **原始资料归档**：`docs/source/` 保留了提交时的 Word / PPT 原件（`域枢.docx`、`域枢-答辩ppt.pptx`、`车机.docx`、`1.docx`、`7.1版(1).docx`、哨兵补丁 `车机.txt`）；`release/rdk-car-hmi-final-clean.zip` 是最终版交付的单文件源码压缩包，解压后与 `src/rdk_car_hmi.py` 内容一致（仓库版本仅去掉了首行重复的 shebang）。
 
 ## 文档索引
 
@@ -197,6 +202,7 @@ yushu-hmi/
 - [硬件与接线](docs/hardware.md)：物料、引脚、原理图、PCB 与实物照片
 - [版本演进](docs/version-history.md)：从初版到「域枢」的迭代记录
 - [ADAS 术语](docs/adas-glossary.md)：ADAS 信息辅助类 / 控制辅助类术语表
+- [原始资料](docs/source/)：Word / PPT 原件与哨兵补丁原文；[发布包](release/)：最终版单文件源码压缩包
 
 ## 已知限制与后续计划
 

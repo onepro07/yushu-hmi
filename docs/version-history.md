@@ -58,3 +58,17 @@ v3 域枢最终版（七大功能 + 完整 HMI）
 ```
 
 文档侧同步演进：`1.docx`（五功能设想）→ `7.1版`（加泊车）→ `域枢.docx`（七功能全部实现）→ 答辩 PPT。
+
+## 4. 原始资料归档
+
+| 仓库路径 | 原件 | 说明 |
+|---|---|---|
+| `docs/source/域枢.docx` | 桌面《嵌》 | 最终作品报告原件（含 29 张插图），Markdown 版见 [report.md](report.md) |
+| `docs/source/域枢-答辩ppt.pptx` | 桌面《嵌》 | 答辩 PPT 原件（17 页），大纲见 [defense-outline.md](defense-outline.md) |
+| `docs/source/车机.docx` | 《车机历代》 | 早期技术说明原件，整理版见 [tech-notes.md](tech-notes.md) |
+| `docs/source/1.docx` | 《车机历代》 | 报告初稿（五功能设想） |
+| `docs/source/7.1版(1).docx` | 《车机历代》 | 7.1 版报告（新增手动泊车） |
+| `docs/source/车机.txt` | 桌面《智能车》 | 哨兵模式补丁原文，同 `patches/sentinel_mode_patch.txt` |
+| `release/rdk-car-hmi-final-clean.zip` | 桌面《one》 | 最终版交付的单文件源码压缩包（2026-09-14），对应 `src/rdk_car_hmi.py` |
+
+原始插图已全部导出到 `docs/assets/`：界面截图 9 张（screenshots）、实物与布线照片 15 张（hardware）、原理图与 PCB 5 张（circuit）、ADAS 参考图 2 张（adas）。
